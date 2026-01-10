@@ -1,4 +1,8 @@
 // Internationalization translations for Dau Bets
+import { fr } from './fr';
+import { es } from './es';
+import { pt } from './pt';
+
 export const translations = {
   en: {
     // Header
@@ -280,6 +284,10 @@ export const translations = {
     highActivityInsight: "Most markets are currently active and accepting bets",
     growthInsight: "Platform showing strong growth with many new markets"
   },
+  
+  fr,
+  es,
+  pt,
   
   sw: {
     // Header

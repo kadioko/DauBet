@@ -1,20 +1,23 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { ethers } from 'ethers';
 import './App.css';
 import { CONTRACT_ADDRESSES, TZS_ABI, CASINO_GAME_ABI, SPORTS_BETTING_ABI } from './contractConfig.js';
 import { useLanguage } from './contexts/LanguageContext';
 import { parseContractError } from './utils/errorHandler';
-import { trackWalletConnect, trackGamePlay, trackBetPlaced, trackError } from './utils/analytics';
+import { trackWalletConnect, trackBetPlaced, trackError } from './utils/analytics';
 import LanguageSelector from './components/LanguageSelector';
-import PredictionMarkets from './components/PredictionMarkets';
-import EnhancedCasino from './components/EnhancedCasino';
-import EnhancedSportsBetting from './components/EnhancedSportsBetting';
-import ModernCasino from './components/ModernCasino';
-import ModernSportsBetting from './components/ModernSportsBetting';
-import AdminPanel from './components/AdminPanel';
-import TransactionHistory from './components/TransactionHistory';
 import WinsTicker from './components/WinsTicker';
 import StatsDisplay from './components/StatsDisplay';
+import LoadingSpinner from './components/LoadingSpinner';
+
+// Lazy load heavy components for better initial load time
+const PredictionMarkets = lazy(() => import('./components/PredictionMarkets'));
+const EnhancedCasino = lazy(() => import('./components/EnhancedCasino'));
+const EnhancedSportsBetting = lazy(() => import('./components/EnhancedSportsBetting'));
+const ModernCasino = lazy(() => import('./components/ModernCasino'));
+const ModernSportsBetting = lazy(() => import('./components/ModernSportsBetting'));
+const AdminPanel = lazy(() => import('./components/AdminPanel'));
+const TransactionHistory = lazy(() => import('./components/TransactionHistory'));
 
 const TOKEN_DECIMALS = 18;
 const TOKEN_SYMBOL = 'TZS';
@@ -554,6 +557,7 @@ function AppContent() {
                     role="tabpanel"
                     aria-labelledby="tab-sports"
                   >
+                    <Suspense fallback={<LoadingSpinner />}>
                     {layoutStyle === 'modern' ? (
                       <ModernSportsBetting
                         placeSportsBet={placeSportsBet}
@@ -569,6 +573,7 @@ function AppContent() {
                         bettingAddress={BETTING_ADDRESS}
                       />
                     )}
+                    </Suspense>
                   </section>
                 )}
 
@@ -578,6 +583,7 @@ function AppContent() {
                     role="tabpanel"
                     aria-labelledby="tab-casino"
                   >
+                    <Suspense fallback={<LoadingSpinner />}>
                     {layoutStyle === 'modern' ? (
                       <ModernCasino
                         playCasino={playCasino}
@@ -608,6 +614,7 @@ function AppContent() {
                         }}
                       />
                     )}
+                    </Suspense>
                   </section>
                 )}
 
@@ -617,11 +624,13 @@ function AppContent() {
                     role="tabpanel"
                     aria-labelledby="tab-prediction"
                   >
+                    <Suspense fallback={<LoadingSpinner />}>
                     <PredictionMarkets
                       signer={signer}
                       account={account}
                       contractAddresses={CONTRACT_ADDRESSES}
                     />
+                    </Suspense>
                   </section>
                 )}
               </section>
@@ -634,11 +643,13 @@ function AppContent() {
                   aria-labelledby="tab-history"
                 >
                   {provider && signer && contracts ? (
+                    <Suspense fallback={<LoadingSpinner />}>
                     <TransactionHistory
                       provider={provider}
                       signer={signer}
                       contracts={contracts}
                     />
+                    </Suspense>
                   ) : (
                     <div className="view-placeholder">
                       {t('historyUnavailable')}

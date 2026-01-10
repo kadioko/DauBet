@@ -47,8 +47,11 @@ export const LanguageProvider = ({ children }) => {
     changeLanguage,
     t,
     availableLanguages: [
-      { code: 'en', name: 'English', nativeName: 'English' },
-      { code: 'sw', name: 'Swahili', nativeName: 'Kiswahili' }
+      { code: 'en', name: 'English', nativeName: 'English', flag: '🇬🇧' },
+      { code: 'sw', name: 'Swahili', nativeName: 'Kiswahili', flag: '🇹🇿' },
+      { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷' },
+      { code: 'es', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸' },
+      { code: 'pt', name: 'Portuguese', nativeName: 'Português', flag: '🇧🇷' }
     ]
   };
 
