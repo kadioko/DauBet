@@ -1,0 +1,23 @@
+Dau bet api key on etherscan portal
+
+App name:Daubet
+Api key token: JU4C1BCD1N5WXC4CSQU7CN31IQ9HXJKI9M
+App name:Daubet
+Api key token: JU4C1BCD1N5WXC4CSQU7CN31IQ9HXJKI9M
+
+
+Meta mask private key:46ac07dae4ba5fcd28d6adddbffa3c4f59c77bdb8d6919aa7503e5573ae83f65
+
+:46ac07dae4ba5fcd28d6adddbffa3c4f59c77bdb8d6919aa7503e5573ae83f65
+:46ac07dae4ba5fcd28d6adddbffa3c4f59c77bdb8d6919aa7503e5573ae83f65
+
+
+The Odds API!
+
+Your API key is
+b144ce3ccdf742ad3c6edeb7d5b75afe
+
+The Odds API!
+
+Your API key is
+b144ce3ccdf742ad3c6edeb7d5b75afe

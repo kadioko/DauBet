@@ -1,0 +1,411 @@
+===============================================================================
+                    DAU BETS PLATFORM - TESTING INSTRUCTIONS
+                          Complete Testing Guide for Everyone
+===============================================================================
+
+📋 TABLE OF CONTENTS
+==================
+1. Before You Start (What You Need)
+2. Setting Up Your Computer
+3. Starting the Platform
+4. Testing the Smart Contracts
+5. Testing the Website
+6. Different Types of Tests
+7. Common Commands Explained
+8. What Each Test Does
+9. Troubleshooting Help
+10. Quick Reference Commands
+
+===============================================================================
+1. BEFORE YOU START (What You Need)
+===============================================================================
+
+✅ REQUIRED SOFTWARE:
+- Node.js (version 14 or newer) - Download from nodejs.org
+- Git - Download from git-scm.com
+- MetaMask browser extension - Install from metamask.io
+- A code editor (like VS Code) - Optional but helpful
+
+✅ BASIC KNOWLEDGE NEEDED:
+- How to open a terminal/command prompt
+- How to type commands and press Enter
+- Basic understanding of what a website is
+
+⏰ TIME NEEDED:
+- First setup: 15-30 minutes
+- Running tests: 5-10 minutes each time
+- Complete testing: 1-2 hours
+
+===============================================================================
+2. SETTING UP YOUR COMPUTER
+===============================================================================
+
+STEP 1: Download the Project
+---------------------------
+1. Open your terminal/command prompt
+2. Navigate to where you want the project (like Desktop)
+3. Type: git clone [repository-url]
+4. Type: cd daubet
+
+STEP 2: Install Required Parts
+-----------------------------
+1. Go to the contracts folder: cd contracts
+2. Install contract tools: npm install
+3. Go back: cd ..
+4. Go to frontend folder: cd frontend  
+5. Install website tools: npm install
+6. Go back to main folder: cd ..
+
+STEP 3: Check Everything Works
+-----------------------------
+1. Type: node --version
+   (Should show a number like v18.17.0)
+2. Type: npm --version
+   (Should show a number like 9.6.7)
+
+If you see version numbers, you're ready to go! 🎉
+
+===============================================================================
+3. STARTING THE PLATFORM
+===============================================================================
+
+🚀 QUICK START (3 Easy Steps):
+
+STEP 1: Start the Blockchain Network
+-----------------------------------
+1. Open a terminal window
+2. Type: cd contracts
+3. Type: npx hardhat node
+4. KEEP THIS WINDOW OPEN! 
+   (You'll see addresses and private keys - that's normal)
+
+STEP 2: Deploy the Smart Contracts
+---------------------------------
+1. Open a NEW terminal window
+2. Type: cd contracts
+3. Type: npx hardhat deploy-with-config --network localhost
+4. Wait for "Deployment complete!" message
+
+STEP 3: Start the Website
+------------------------
+1. Open a NEW terminal window  
+2. Type: cd frontend
+3. Type: npm start
+4. Your browser should open to http://localhost:3000
+
+🎉 SUCCESS! You should now see the Dau Bets website!
+
+===============================================================================
+4. TESTING THE SMART CONTRACTS
+===============================================================================
+
+💡 What are Smart Contracts?
+Smart contracts are the "brain" of the platform - they handle all the betting 
+logic, money transfers, and game rules automatically.
+
+🧪 HOW TO TEST SMART CONTRACTS:
+
+Basic Test (Tests Everything):
+-----------------------------
+1. Open terminal
+2. Type: cd contracts
+3. Type: npm test
+4. Wait 2-5 minutes
+5. Look for green checkmarks ✅
+
+What you'll see:
+- ✅ = Test passed (good!)
+- ❌ = Test failed (needs fixing)
+- Numbers like "8 passing" = How many tests worked
+
+Individual Contract Tests:
+-------------------------
+Test just one game at a time:
+
+• Test the Token: npx hardhat test test/TanzanianStablecoin.test.js
+• Test Sports Betting: npx hardhat test test/SportsBetting.test.js  
+• Test Dice Game: npx hardhat test test/DiceRoll.test.js
+• Test Coin Flip: npx hardhat test test/CoinFlip.test.js
+• Test Roulette: npx hardhat test test/Roulette.test.js
+• Test Baccarat: npx hardhat test test/Baccarat.test.js
+• Test Blackjack: npx hardhat test test/Blackjack.test.js
+• Test Slots: npx hardhat test test/Slots.test.js
+
+Advanced Testing:
+----------------
+• Test with Coverage: npm run test:coverage
+  (Shows how much of the code was tested - aim for 90%+)
+
+• Clean and Recompile: npx hardhat clean && npx hardhat compile
+  (Use this if tests are acting weird)
+
+===============================================================================
+5. TESTING THE WEBSITE
+===============================================================================
+
+🌐 WEBSITE TESTING CHECKLIST:
+
+STEP 1: Basic Website Test
+-------------------------
+1. Make sure website is running (see section 3)
+2. Go to http://localhost:3000
+3. Check if you see:
+   - "Dau Bets" title
+   - "Connect MetaMask" button
+   - Sports and Casino tabs
+
+STEP 2: Connect Your Wallet
+--------------------------
+1. Click "Connect MetaMask"
+2. If MetaMask opens, click "Connect"
+3. You should see your wallet address
+4. You should see your TZS token balance
+
+STEP 3: Test Each Game
+---------------------
+Try each casino game:
+• Dice Roll - Guess a number 1-6
+• Coin Flip - Pick heads or tails  
+• Roulette - Bet on red, black, or a number
+• Baccarat - Bet on player, banker, or tie
+• Blackjack - Play against the dealer
+• Slots - Spin for matching symbols
+
+STEP 4: Test Sports Betting
+--------------------------
+1. Click "Sports" tab
+2. Enter a Game ID (try 1)
+3. Pick Team 1 or Team 2
+4. Enter bet amount
+5. Click "Place Bet"
+
+===============================================================================
+6. DIFFERENT TYPES OF TESTS
+===============================================================================
+
+🎯 UNIT TESTS:
+What: Test individual parts (like testing one game)
+When: Use when you want to check if specific features work
+Command: npx hardhat test test/[specific-test-file].test.js
+
+🔄 INTEGRATION TESTS:
+What: Test how different parts work together
+When: Use when you want to check if the whole system works
+Command: npm test (runs all tests)
+
+🌐 FRONTEND TESTS:
+What: Test the website interface
+When: Use when you want to check if buttons and pages work
+Command: cd frontend && npm test
+
+🚀 DEPLOYMENT TESTS:
+What: Test deploying to different networks
+When: Use before going live
+Commands:
+- Local: npx hardhat deploy-with-config --network localhost
+- Testnet: npx hardhat deploy-with-config --network baseGoerli
+
+🔍 COVERAGE TESTS:
+What: Check how much of the code is tested
+When: Use to make sure you're testing everything
+Command: npm run test:coverage
+
+===============================================================================
+7. COMMON COMMANDS EXPLAINED
+===============================================================================
+
+📚 BASIC COMMANDS:
+
+cd [folder-name]
+→ Changes to a different folder
+→ Example: cd contracts (goes to contracts folder)
+
+npm install
+→ Downloads and installs all needed tools
+→ Like downloading an app on your phone
+
+npm test  
+→ Runs all the automated tests
+→ Like pressing "check all" on a checklist
+
+npm start
+→ Starts the website/application
+→ Like opening an app
+
+npx hardhat node
+→ Starts a fake blockchain on your computer
+→ Like starting a practice game
+
+npx hardhat compile
+→ Converts smart contract code into computer language
+→ Like translating a book into another language
+
+npx hardhat test
+→ Tests the smart contracts specifically
+→ Like checking if all the game rules work correctly
+
+===============================================================================
+8. WHAT EACH TEST DOES
+===============================================================================
+
+🎲 DICE ROLL TESTS:
+- Checks if you can guess numbers 1-6
+- Verifies 5x payout for correct guesses  
+- Tests invalid guesses (like guessing 7)
+- Confirms minimum bet requirements
+
+🪙 COIN FLIP TESTS:
+- Tests heads/tails betting
+- Verifies 1.95x payout system
+- Checks random outcome generation
+- Tests edge cases and errors
+
+🎰 ROULETTE TESTS:
+- Tests red/black betting (1.95x payout)
+- Tests number betting (35x payout)
+- Verifies color assignment (red/black numbers)
+- Tests invalid bet handling
+
+🃏 CARD GAME TESTS (Baccarat, Blackjack):
+- Tests card dealing logic
+- Verifies scoring systems
+- Tests win/loss conditions
+- Checks payout calculations
+
+💰 TOKEN TESTS:
+- Tests minting (creating) new tokens
+- Tests transfers between accounts
+- Tests approval system for spending
+- Verifies total supply limits
+
+🏈 SPORTS BETTING TESTS:
+- Tests game creation
+- Tests bet placement
+- Tests outcome resolution
+- Tests payout distribution
+
+===============================================================================
+9. TROUBLESHOOTING HELP
+===============================================================================
+
+❓ COMMON PROBLEMS AND SOLUTIONS:
+
+PROBLEM: "Command not found" error
+SOLUTION: 
+- Check if Node.js is installed: node --version
+- Make sure you're in the right folder
+- Try: npm install
+
+PROBLEM: Tests are failing
+SOLUTION:
+- Clean and rebuild: npx hardhat clean && npx hardhat compile
+- Check if blockchain is running: npx hardhat node
+- Make sure all dependencies are installed: npm install
+
+PROBLEM: Website won't load
+SOLUTION:
+- Check if frontend is running: npm start (in frontend folder)
+- Check browser console for errors (F12 key)
+- Make sure contracts are deployed
+
+PROBLEM: MetaMask not connecting
+SOLUTION:
+- Add localhost network to MetaMask:
+  - Network Name: Localhost 8545
+  - RPC URL: http://127.0.0.1:8545
+  - Chain ID: 31337
+- Import account using private key from hardhat node
+
+PROBLEM: "Insufficient funds" error
+SOLUTION:
+- Make sure contracts are deployed (includes token minting)
+- Check your TZS token balance
+- Import the correct account in MetaMask
+
+PROBLEM: Gas estimation errors
+SOLUTION:
+- Restart hardhat node: Ctrl+C, then npx hardhat node
+- Redeploy contracts: npx hardhat deploy-with-config --network localhost
+- Clear browser cache and restart
+
+===============================================================================
+10. QUICK REFERENCE COMMANDS
+===============================================================================
+
+🏃‍♂️ QUICK START (Copy & Paste These):
+
+# Setup (do once)
+cd contracts && npm install
+cd ../frontend && npm install
+
+# Start Everything (3 terminals)
+# Terminal 1:
+cd contracts && npx hardhat node
+
+# Terminal 2: 
+cd contracts && npx hardhat deploy-with-config --network localhost
+
+# Terminal 3:
+cd frontend && npm start
+
+🧪 TESTING COMMANDS:
+
+# Test everything
+cd contracts && npm test
+
+# Test individual games
+npx hardhat test test/DiceRoll.test.js
+npx hardhat test test/CoinFlip.test.js
+npx hardhat test test/Roulette.test.js
+npx hardhat test test/Blackjack.test.js
+
+# Test with detailed output
+npm test -- --reporter spec
+
+# Test coverage
+npm run test:coverage
+
+# Clean and rebuild
+npx hardhat clean && npx hardhat compile
+
+🔧 UTILITY COMMANDS:
+
+# Check versions
+node --version
+npm --version
+
+# Clean install (if having problems)
+rm -rf node_modules && npm install
+
+# Reset blockchain
+# Stop hardhat node (Ctrl+C) then restart:
+npx hardhat node
+
+===============================================================================
+📞 NEED MORE HELP?
+===============================================================================
+
+✅ First, try these steps:
+1. Read the error message carefully
+2. Check if all 3 terminals are running
+3. Make sure you're in the correct folder
+4. Try restarting everything
+
+✅ Check the logs:
+- Terminal windows show helpful error messages
+- Browser console (F12) shows website errors
+- Look for red text or "Error:" messages
+
+✅ Start fresh:
+1. Close all terminals
+2. Restart your computer
+3. Follow the "Quick Start" commands again
+
+Remember: Testing takes patience! It's normal for things to not work perfectly 
+the first time. Each error teaches you something new about how the platform works.
+
+Good luck testing! 🚀
+
+===============================================================================
+                              END OF INSTRUCTIONS
+===============================================================================

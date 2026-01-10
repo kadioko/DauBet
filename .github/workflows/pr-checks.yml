@@ -1,0 +1,45 @@
+name: PR Checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  quick-checks:
+    name: Quick Validation
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18.x'
+
+      - name: Install contract dependencies
+        working-directory: ./contracts
+        run: npm ci
+
+      - name: Compile contracts
+        working-directory: ./contracts
+        run: npx hardhat compile
+
+      - name: Run contract tests
+        working-directory: ./contracts
+        run: npm test
+
+      - name: Install frontend dependencies
+        working-directory: ./frontend
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: ./frontend
+        run: npm run build
+
+      - name: PR Summary
+        run: |
+          echo "## ✅ PR Validation Complete" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "All checks passed! Ready for review." >> $GITHUB_STEP_SUMMARY

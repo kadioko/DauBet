@@ -1,0 +1,35 @@
+{
+  "solidity": {
+    "version": "0.8.x",
+    "linter": "solhint",
+    "rules": {
+      "avoid-suicide": true,
+      "avoid-sha3": true,
+      "state-visibility": true,
+      "reentrancy": true,
+      "no-unused-vars": true,
+      "max-line-length": 120,
+      "not-rely-on-time": true,
+      "compiler-version": ["^0.8.0"],
+      "func-visibility": ["public", "external"],
+      "modifier-name-mixedcase": true,
+      "func-name-mixedcase": true,
+      "custom-errors": true
+    }
+  },
+  "javascript": {
+    "nodeVersion": ">=14.0.0",
+    "linter": "eslint",
+    "rules": {
+      "no-console": "off",
+      "semi": ["error", "always"]
+    }
+  },
+  "typescript": {
+    "extends": ["@typescript-eslint/recommended"],
+    "rules": {
+      "@typescript-eslint/no-unused-vars": "error",
+      "@typescript-eslint/explicit-function-return-type": "warn"
+    }
+  }
+}
