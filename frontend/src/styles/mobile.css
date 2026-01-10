@@ -20,8 +20,6 @@
   .category-tabs {
     display: flex;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
     -ms-overflow-style: none;
     gap: 0.5rem;
     padding-bottom: 0.5rem;

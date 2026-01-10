@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import './ModernSportsBetting.css';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -101,15 +101,7 @@ function ModernSportsBetting({
     { id: 'tennis', name: 'Tennis', icon: '🎾', apiSport: 'tennis_atp' },
   ];
 
-  // Fetch live odds from The Odds API
-  useEffect(() => {
-    fetchLiveOdds();
-    // Update every 10 minutes to stay within free tier
-    const interval = setInterval(fetchLiveOdds, 10 * 60 * 1000);
-    return () => clearInterval(interval);
-  }, [selectedSport]);
-
-  const fetchLiveOdds = async () => {
+  const fetchLiveOdds = useCallback(async () => {
     const sport = sports.find(s => s.id === selectedSport);
     if (!sport?.apiSport) return;
 
@@ -152,7 +144,15 @@ function ModernSportsBetting({
     } finally {
       setIsLoadingOdds(false);
     }
-  };
+  }, [selectedSport]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Fetch live odds from The Odds API
+  useEffect(() => {
+    fetchLiveOdds();
+    // Update every 10 minutes to stay within free tier
+    const interval = setInterval(fetchLiveOdds, 10 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [fetchLiveOdds]);
 
   // Use real data if available, otherwise fall back to mock
   const displayMatches = liveMatchesData || liveMatches[selectedSport] || [];
