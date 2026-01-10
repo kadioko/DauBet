@@ -6,8 +6,12 @@ import { LanguageProvider } from './contexts/LanguageContext';
 import { AppProvider } from './contexts/AppContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import { initAnalytics } from './utils/analytics';
+import { initSentry } from './utils/sentry';
+import { initGA } from './utils/googleAnalytics';
 
-// Initialize analytics on app load
+// Initialize tracking services on app load
+initSentry();
+initGA();
 initAnalytics();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
