@@ -1,0 +1,53 @@
+{
+  "short_name": "DauBet",
+  "name": "DauBet - Decentralized Betting Platform",
+  "description": "Decentralized sports betting, casino games, and prediction markets on Base network",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#667eea",
+  "background_color": "#0a0a0f",
+  "categories": ["games", "finance"],
+  "shortcuts": [
+    {
+      "name": "Casino Games",
+      "short_name": "Casino",
+      "description": "Play casino games",
+      "url": "/?category=casino",
+      "icons": [{ "src": "logo192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Sports Betting",
+      "short_name": "Sports",
+      "description": "Place sports bets",
+      "url": "/?category=sports",
+      "icons": [{ "src": "logo192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Predictions",
+      "short_name": "Predict",
+      "description": "Make predictions",
+      "url": "/?category=prediction",
+      "icons": [{ "src": "logo192.png", "sizes": "192x192" }]
+    }
+  ]
+}

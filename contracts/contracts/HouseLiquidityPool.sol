@@ -31,6 +31,7 @@ contract HouseLiquidityPool is Ownable, ReentrancyGuard, Pausable {
     
     mapping(address => ProviderInfo) public liquidityProviders;
     address[] public providerAddresses;
+    mapping(address => bool) public authorizedGames;
     
     uint256 public totalLiquidity;
     uint256 public totalProfit;
@@ -44,6 +45,9 @@ contract HouseLiquidityPool is Ownable, ReentrancyGuard, Pausable {
     event LiquidityRemoved(address indexed provider, uint256 amount, uint256 profit);
     event ProfitDistributed(uint256 amount, uint256 timestamp);
     event ProfitClaimed(address indexed provider, uint256 amount);
+    event GameAuthorized(address indexed game, bool authorized);
+    event PayoutRequested(address indexed game, uint256 amount);
+    event ProfitDeposited(address indexed game, uint256 amount);
     
     constructor(address tzsAddress) Ownable(msg.sender) {
         if (tzsAddress == address(0)) revert ZeroAddress();
@@ -217,6 +221,58 @@ contract HouseLiquidityPool is Ownable, ReentrancyGuard, Pausable {
      */
     function unpause() external onlyOwner {
         _unpause();
+    }
+    
+    /**
+     * @notice Authorize or deauthorize a game contract
+     * @param game Address of the game contract
+     * @param authorized Whether to authorize or deauthorize
+     */
+    function setGameAuthorization(address game, bool authorized) external onlyOwner {
+        if (game == address(0)) revert ZeroAddress();
+        authorizedGames[game] = authorized;
+        emit GameAuthorized(game, authorized);
+    }
+    
+    /**
+     * @notice Request payout from pool (called by authorized games)
+     * @param amount Amount to pay out
+     */
+    function requestPayout(uint256 amount) external nonReentrant returns (bool) {
+        if (!authorizedGames[msg.sender]) revert("Not authorized game");
+        if (amount == 0) revert ZeroAmount();
+        if (stablecoin.balanceOf(address(this)) < amount) revert InsufficientBalance();
+        
+        stablecoin.safeTransfer(msg.sender, amount);
+        emit PayoutRequested(msg.sender, amount);
+        return true;
+    }
+    
+    /**
+     * @notice Deposit profit from games (called by authorized games)
+     * @param amount Amount of profit to deposit
+     */
+    function depositProfit(uint256 amount) external nonReentrant {
+        if (!authorizedGames[msg.sender]) revert("Not authorized game");
+        if (amount == 0) revert ZeroAmount();
+        
+        stablecoin.safeTransferFrom(msg.sender, address(this), amount);
+        totalProfit += amount;
+        emit ProfitDeposited(msg.sender, amount);
+    }
+    
+    /**
+     * @notice Check available liquidity for payouts
+     */
+    function availableLiquidity() external view returns (uint256) {
+        return stablecoin.balanceOf(address(this));
+    }
+    
+    /**
+     * @notice Check if a game is authorized
+     */
+    function isAuthorizedGame(address game) external view returns (bool) {
+        return authorizedGames[game];
     }
     
     /**

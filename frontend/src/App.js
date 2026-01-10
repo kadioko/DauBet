@@ -3,6 +3,8 @@ import { ethers } from 'ethers';
 import './App.css';
 import { CONTRACT_ADDRESSES, TZS_ABI, CASINO_GAME_ABI, SPORTS_BETTING_ABI } from './contractConfig.js';
 import { useLanguage } from './contexts/LanguageContext';
+import { parseContractError } from './utils/errorHandler';
+import { trackWalletConnect, trackGamePlay, trackBetPlaced, trackError } from './utils/analytics';
 import LanguageSelector from './components/LanguageSelector';
 import PredictionMarkets from './components/PredictionMarkets';
 import EnhancedCasino from './components/EnhancedCasino';
@@ -135,9 +137,11 @@ function AppContent() {
       setNetwork({ chainId: net.chainId, name: net.name });
       setSessionStake(0);
       setSessionBets(0);
+      trackWalletConnect(accounts[0], net.name);
       updateBalances(accounts[0], sign);
     } catch (error) {
       console.error(error);
+      trackError(error, { context: 'walletConnect' });
     }
   };
 
@@ -191,10 +195,9 @@ function AppContent() {
     } catch (error) {
       console.error('Approval error:', error);
       setIsApproving(false);
-      const errorMsg = error.code === 4001 ? t('transactionRejected') : 
-                      error.code === -32603 ? t('transactionFailed') :
-                      `${t('approveFailed')}: ${error.message}`;
-      setError(errorMsg);
+      const parsed = parseContractError(error, t);
+      trackError(error, { context: 'approval' });
+      setError(parsed.message);
       setTimeout(() => setError(''), 5000);
       setSuccess('');
       return false;
@@ -248,15 +251,14 @@ function AppContent() {
       setTimeout(() => setSuccess(''), 5000);
       setSessionStake(prev => prev + numericAmount);
       setSessionBets(prev => prev + 1);
+      trackBetPlaced('sports', numericAmount, betType);
       updateBalances(account, signer);
     } catch (error) {
       console.error('Sports betting error:', error);
       setLoading(false);
-      const errorMsg = error.code === 4001 ? t('transactionRejectedFriendly') : 
-                      error.code === -32603 ? t('transactionFailedFriendly') :
-                      error.message.includes('insufficient funds') ? t('insufficientBalanceBet') :
-                      `${t('sportsBetGenericError')}: ${error.message}`;
-      setError(errorMsg);
+      const parsed = parseContractError(error, t);
+      trackError(error, { context: 'sportsBet', gameId, betType, amount });
+      setError(parsed.message);
       setTimeout(() => setError(''), 5000);
       setSuccess('');
     }
