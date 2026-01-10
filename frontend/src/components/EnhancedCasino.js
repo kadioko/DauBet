@@ -14,7 +14,9 @@ function EnhancedCasino({
   const [activeGame, setActiveGame] = useState(null);
   const [recentWins, setRecentWins] = useState([]);
   const [jackpot, setJackpot] = useState(125847.50);
+  // eslint-disable-next-line no-unused-vars
   const [totalGames, setTotalGames] = useState(15234);
+  // eslint-disable-next-line no-unused-vars
   const [totalWinners, setTotalWinners] = useState(8912);
   
   // Game states
@@ -32,6 +34,7 @@ function EnhancedCasino({
   const [rouletteNum, setRouletteNum] = useState(0);
   const [rouletteAmount, setRouletteAmount] = useState(10);
   const [rouletteSpinning, setRouletteSpinning] = useState(false);
+  // eslint-disable-next-line no-unused-vars
   const [rouletteResult, setRouletteResult] = useState(null);
   
   const [baccaratBetType, setBaccaratBetType] = useState(0);

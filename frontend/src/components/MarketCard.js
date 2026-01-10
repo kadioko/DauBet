@@ -11,6 +11,7 @@ const MarketCard = ({ market, signer, contractAddress, tzsAddress, onUpdate }) =
   const [isApproving, setIsApproving] = useState(false);
   const [showBetDialog, setShowBetDialog] = useState(false);
   const [needsApproval, setNeedsApproval] = useState(false);
+  // eslint-disable-next-line no-unused-vars
   const [allowance, setAllowance] = useState('0');
 
   const PREDICTION_MARKETS_ABI = [
