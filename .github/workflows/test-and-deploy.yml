@@ -49,7 +49,7 @@ jobs:
           COINMARKETCAP_API_KEY: ${{ secrets.COINMARKETCAP_API_KEY }}
 
       - name: Upload gas report
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: gas-report
           path: contracts/gas-report.txt
@@ -87,7 +87,7 @@ jobs:
         run: npm run build
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: frontend-build
           path: frontend/build
@@ -162,7 +162,7 @@ jobs:
           BASESCAN_API_KEY: ${{ secrets.BASESCAN_API_KEY }}
 
       - name: Save deployment addresses
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: deployment-addresses
           path: frontend/src/contractConfig.js
